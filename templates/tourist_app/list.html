@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<a class="btn btn-primary mb-3" href="/admin/tourist_app/destination/add/">Add destination (admin)</a>
+<ul class="list-group">
+  {% for dest in destinations %}
+    <li class="list-group-item">
+      <a href="{% url 'destination_detail' dest.id %}">
+        {{ dest.place_name }} - {{ dest.state }}, {{ dest.district }}
+      </a>
+    </li>
+  {% empty %}
+    <li class="list-group-item">No destinations yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
